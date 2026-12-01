@@ -3,259 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CV | Développeur Web & IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-tailwind.config = {
-theme: {
-extend: {
-fontFamily: {
-sans: ['Inter', 'sans-serif'],
-},
-colors: {
-cv: {
-dark: '#0f172a',
-primary: '#0ea5e9',
-light: '#f8fafc',
-text: '#334155',
-muted: '#64748b'
-}
-}
-}
-}
-}
-</script>
+<title>CV — Cyrello Boutros Artine · IA, Data & Développement</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-body {
-background-color: #e2e8f0;
-font-family: 'Inter', sans-serif;
--webkit-print-color-adjust: exact !important;
-print-color-adjust: exact !important;
-}
-.a4-page {
-width: 210mm;
-min-height: 297mm;
-margin: 2rem auto;
-background: white;
-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-overflow: hidden;
-}
-.skill-bar {
-height: 6px;
-border-radius: 3px;
-background-color: #334155;
-overflow: hidden;
-margin-top: 4px;
-}
-.skill-progress {
-height: 100%;
-background-color: #0ea5e9;
-}
-@media print {
-body {
-background-color: white;
-margin: 0;
-padding: 0;
-}
-.a4-page {
-margin: 0;
-box-shadow: none;
-width: 100%;
-min-height: 100vh;
-}
-@page {
-size: A4;
-margin: 0;
-}
-}
+  :root { --ink: #0d1017; --muted: #5d6475; --line: #e4e7ee; --accent: #10b98a; --side: #0b0d13; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #dfe3ea; font-family: "Inter", sans-serif; color: var(--ink); font-size: 13px; line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+  .toolbar { text-align: center; margin: 24px 0 0; }
+  .toolbar button { font: 600 13px "Inter", sans-serif; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--side); color: #fff; cursor: pointer; }
+  .page { width: 210mm; min-height: 297mm; margin: 20px auto 40px; background: #fff; display: grid; grid-template-columns: 72mm 1fr; box-shadow: 0 20px 50px rgba(0,0,0,.12); }
+  .side { background: var(--side); color: #d9dce5; padding: 30px 24px; }
+  .photo { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; margin: 0 auto 16px; border: 3px solid var(--accent); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .side h1 { color: #fff; text-align: center; font-size: 21px; line-height: 1.15; }
+  .role { text-align: center; color: #6ef2c4; font-size: 11px; font-weight: 600; letter-spacing: .1em; margin-top: 8px; }
+  .side h2 { color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 6px; margin: 26px 0 12px; }
+  .contact li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 9px; font-size: 11.5px; word-break: break-word; }
+  .contact i { color: #6ef2c4; width: 14px; text-align: center; margin-top: 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .chips span { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.08); }
+  .side h3 { font-size: 11.5px; color: #9aa1b2; font-weight: 500; margin-bottom: 6px; }
+  .langs li { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .langs span:last-child { color: #6ef2c4; }
+  .main { padding: 34px 34px 30px; }
+  .main h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; padding-bottom: 6px; border-bottom: 2px solid var(--ink); margin: 0 0 14px; }
+  .main section + section { margin-top: 24px; }
+  .goal { background: #ecfbf5; border-left: 3px solid var(--accent); padding: 10px 12px; margin-bottom: 12px; font-weight: 500; }
+  .profile { color: var(--muted); text-align: justify; }
+  .item { margin-bottom: 14px; }
+  .item__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .item h3 { font-size: 14px; }
+  .date { font-size: 11px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+  .where { font-size: 11.5px; color: var(--accent); font-weight: 600; margin: 1px 0 5px; }
+  .item ul li { position: relative; padding-left: 13px; color: var(--muted); margin-bottom: 3px; }
+  .item ul li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .item p { color: var(--muted); }
+  .tech { font-size: 11px; color: var(--ink); margin-top: 3px; }
+  .tech b { font-weight: 600; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; }
+    @page { size: A4; margin: 0; }
+  }
 </style>
 </head>
 <body>
 
-<div class="a4-page flex flex-col md:flex-row">
-<div class="w-full md:w-1/3 bg-cv-dark text-white p-8 flex flex-col">
-<div class="flex flex-col items-center mb-8">
-<div class="w-32 h-32 rounded-full border-4 border-cv-primary overflow-hidden mb-4 bg-gray-800 flex items-center justify-center">
-<img src="image0.jpg" alt="Photo de Cyrello" class="w-full h-full object-cover">
-</div>
-<h1 class="text-2xl font-bold text-center tracking-tight uppercase">Cyrello<br>Boutros Artine</h1>
-<p class="text-cv-primary font-medium mt-2 text-center text-sm tracking-wide">DÉVELOPPEUR WEB & IA</p>
-</div>
+<div class="toolbar"><button onclick="window.print()"><i class="fa-solid fa-download"></i>&nbsp; Télécharger en PDF</button></div>
 
-<div class="mb-8">
-<h2 class="text-lg font-bold uppercase border-b border-gray-700 pb-2 mb-4 tracking-wider">Contact</h2>
-<ul class="space-y-3 text-sm text-gray-300">
-<li class="flex items-center gap-3">
-<i class="fas fa-phone w-5 text-cv-primary text-center"></i>
-<span>06 95 67 96 37</span>
-</li>
-<li class="flex items-center gap-3">
-<i class="fas fa-envelope w-5 text-cv-primary text-center"></i>
-<span>cyrelloboutros@gmail.com</span>
-</li>
-<li class="flex items-center gap-3">
-<i class="fas fa-map-marker-alt w-5 text-cv-primary text-center"></i>
-<span>Othis, Seine-et-Marne</span>
-</li>
-<li class="flex items-center gap-3">
-<i class="fab fa-linkedin w-5 text-cv-primary text-center"></i>
-<span>www.linkedin.com/in/cyrello-boutros-16993a282</span>
-</li>
-<li class="flex items-center gap-3">
-<i class="fab fa-github w-5 text-cv-primary text-center"></i>
-<span>https://github.com/Cyrell0</span>
-</li>
-<li class="flex items-center gap-3">
-</li>
-</ul>
-</div>
+<div class="page">
+  <aside class="side">
+    <div class="photo"><img src="image0.jpg" alt="Photo de Cyrello Boutros Artine"></div>
+    <h1>Cyrello<br>Boutros Artine</h1>
+    <p class="role">IA · DATA · DÉVELOPPEMENT</p>
 
-<div class="mb-8">
-<h2 class="text-lg font-bold uppercase border-b border-gray-700 pb-2 mb-4 tracking-wider">Compétences</h2>
-<div class="space-y-4">
-<div>
-<div class="flex justify-between text-sm font-medium text-gray-300">
-<span>HTML5 / CSS3 / SASS</span>
-<span>95%</span>
-</div>
-<div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
-</div>
-<div>
-<div class="flex justify-between text-sm font-medium text-gray-300">
-<span>JavaScript (ES6+)</span>
-<span>90%</span>
-</div>
-<div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
-</div>
-<div>
-<div class="flex justify-between text-sm font-medium text-gray-300">
-<span>React.js / TailwindCSS</span>
-<span>85%</span>
-</div>
-<div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
-</div>
-<div>
-<div class="flex justify-between text-sm font-medium text-gray-300">
-<span>Three.js (WebGL)</span>
-<span>70%</span>
-</div>
-<div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
-</div>
-<div>
-<div class="flex justify-between text-sm font-medium text-gray-300">
-<span>Python & IA (Scikit-Learn)</span>
-<span>75%</span>
-</div>
-<div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
-</div>
-</div>
-</div>
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li><i class="fas fa-phone"></i><span>06 95 67 96 37</span></li>
+      <li><i class="fas fa-envelope"></i><a href="mailto:cyrelloboutros@gmail.com">cyrelloboutros@gmail.com</a></li>
+      <li><i class="fas fa-location-dot"></i><span>Othis, Seine-et-Marne (77)</span></li>
+      <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/cyrello-boutros-16993a282">linkedin.com/in/cyrello-boutros-16993a282</a></li>
+      <li><i class="fab fa-github"></i><a href="https://github.com/Cyrell0">github.com/Cyrell0</a></li>
+    </ul>
 
-<div class="mb-8">
-<h2 class="text-lg font-bold uppercase border-b border-gray-700 pb-2 mb-4 tracking-wider">Langues</h2>
-<ul class="space-y-2 text-sm text-gray-300">
-<li class="flex justify-between">
-<span>Français</span>
-<span class="text-cv-primary">Natif</span>
-</li>
-<li class="flex justify-between">
-<span>Anglais</span>
-<span class="text-cv-primary">B2 (Technique)</span>
-</li>
-</ul>
-</div>
-</div>
+    <h2>Compétences</h2>
+    <h3>IA & Data</h3>
+    <div class="chips"><span>Python</span><span>Scikit-Learn</span><span>Pandas</span><span>Ollama</span><span>LLM & agents</span></div>
+    <h3>Web</h3>
+    <div class="chips"><span>React</span><span>JavaScript</span><span>Tailwind</span><span>Three.js</span><span>HTML/CSS</span></div>
+    <h3>Back-end & langages</h3>
+    <div class="chips"><span>Go</span><span>Java (POO)</span><span>API REST</span></div>
+    <h3>Méthodes</h3>
+    <div class="chips"><span>Git</span><span>UML</span><span>Tests unitaires</span><span>Agile</span></div>
 
-<div class="w-full md:w-2/3 bg-white p-8 md:p-10 text-cv-text flex flex-col">
+    <h2>Langues</h2>
+    <ul class="langs">
+      <li><span>Français</span><span>Natif</span></li>
+      <li><span>Anglais</span><span>B2 (technique)</span></li>
+    </ul>
+  </aside>
 
-<div class="mb-8">
-<h2 class="text-2xl font-bold uppercase text-cv-dark border-b-2 border-cv-primary inline-block pb-1 mb-4 tracking-tight">Profil</h2>
-<p class="text-sm leading-relaxed text-cv-muted text-justify">
-Étudiant à Epitech passionné par le développement Front-End et l'Intelligence Artificielle. Formé par la pédagogie par projets, je conçois des interfaces web immersives (React, Tailwind, Three.js) et des solutions prédictives pour accompagner la croissance des entreprises. Rigoureux, autonome et orienté résultats, je recherche de nouveaux défis techniques pour mettre en œuvre mon savoir-faire.
-</p>
-</div>
+  <main class="main">
+    <section>
+      <h2>Profil</h2>
+      <p class="goal">Recherche un stage ou CDD en IA / Data de 4 à 6 mois à partir d'avril 2027 — Paris / Île-de-France.</p>
+      <p class="profile">
+        Étudiant en Bachelor à Epitech, je me spécialise en intelligence artificielle et data après une base solide en
+        développement web full-stack. J'aime amener un modèle jusqu'au produit : LLM exécutés en local, agents capables
+        d'agir sur de vraies données, modèles prédictifs, et les interfaces qui les rendent utilisables. Autonome,
+        habitué à la pédagogie par projets et au travail en équipe.
+      </p>
+    </section>
 
-<div class="mb-8">
-<h2 class="text-2xl font-bold uppercase text-cv-dark border-b-2 border-cv-primary inline-block pb-1 mb-6 tracking-tight">Expériences & Projets</h2>
+    <section>
+      <h2>Projets</h2>
+      <div class="item">
+        <div class="item__head"><h3>Agent IA pour auto-écoles</h3><span class="date">2026 — en cours</span></div>
+        <p class="where">Projet personnel</p>
+        <ul>
+          <li>Assistant qui réserve, décale et annule des leçons à partir d'une simple demande en langage naturel.</li>
+          <li>LLM local avec Ollama et tool calling branché sur le planning des moniteurs.</li>
+        </ul>
+        <p class="tech"><b>Stack :</b> Python, Ollama, FastAPI</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Codename</h3><span class="date">2026</span></div>
+        <p class="where">Epitech · Module IA</p>
+        <ul><li>Projet autour de modèles de langage exécutés en local avec Ollama.</li></ul>
+        <p class="tech"><b>Stack :</b> Python, Ollama</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Modèle prédictif de ventes</h3><span class="date">2025</span></div>
+        <p class="where">Projet pédagogique</p>
+        <ul><li>Analyse des données comportementales de clients pour anticiper les rachats et cibler les campagnes marketing.</li></ul>
+        <p class="tech"><b>Stack :</b> Python, Pandas, Scikit-Learn</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Studio Vitrine</h3><span class="date">2026 — en cours</span></div>
+        <p class="where">Projet personnel</p>
+        <ul><li>Générateur de sites vitrines pour commerces locaux, avec recherche de prospects et envoi automatisé de démos.</li></ul>
+        <p class="tech"><b>Stack :</b> React, Go</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Platformer 2D</h3><span class="date">2026</span></div>
+        <p class="where">Epitech · Programmation orientée objet</p>
+        <ul><li>Jeu de plateforme / parkour livré avec GDD, diagrammes UML, tests unitaires et Javadoc.</li></ul>
+        <p class="tech"><b>Stack :</b> Java</p>
+      </div>
+    </section>
 
-<div class="mb-6 relative">
-<div class="absolute w-3 h-3 bg-cv-primary rounded-full -left-2 top-1.5 ring-4 ring-white"></div>
-<div class="border-l-2 border-gray-200 pl-6 ml-[-2px]">
-<div class="flex justify-between items-baseline mb-1">
-<h3 class="text-lg font-bold text-cv-dark">Création de Sites Vitrines Premium</h3>
-<span class="text-sm font-semibold text-cv-primary bg-sky-50 px-2 py-1 rounded">2025 - 2026</span>
-</div>
-<p class="text-sm font-medium text-cv-dark mb-2">Freelance / Projets Personnels</p>
-<ul class="list-none space-y-1 text-sm text-cv-muted">
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Conception d'une architecture front-end sur-mesure pour un artisan menuisier et un restaurant bistronomique.</li>
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Optimisation SEO locale et obtention d'un score de performance Lighthouse de 100/100.</li>
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Technologies : HTML5, TailwindCSS, JavaScript ES6+.</li>
-</ul>
-</div>
-</div>
-
-<div class="mb-6 relative">
-<div class="absolute w-3 h-3 bg-cv-primary rounded-full -left-2 top-1.5 ring-4 ring-white"></div>
-<div class="border-l-2 border-gray-200 pl-6 ml-[-2px]">
-<div class="flex justify-between items-baseline mb-1">
-<h3 class="text-lg font-bold text-cv-dark">Modèle IA Prédictif de Ventes</h3>
-<span class="text-sm font-semibold text-cv-primary bg-sky-50 px-2 py-1 rounded">2025</span>
-</div>
-<p class="text-sm font-medium text-cv-dark mb-2">Projet Pédagogique Avancé</p>
-<ul class="list-none space-y-1 text-sm text-cv-muted">
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Développement d'un algorithme en Python analysant les données comportementales clients.</li>
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Anticipation des actes de rachat pour optimiser les campagnes marketing des PME.</li>
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Technologies : Python, Scikit-Learn, Pandas.</li>
-</ul>
-</div>
-</div>
-
-<div class="relative">
-<div class="absolute w-3 h-3 bg-cv-primary rounded-full -left-2 top-1.5 ring-4 ring-white"></div>
-<div class="border-l-2 border-gray-200 pl-6 ml-[-2px] pb-2">
-<div class="flex justify-between items-baseline mb-1">
-<h3 class="text-lg font-bold text-cv-dark">Portfolio 3D Interactif</h3>
-<span class="text-sm font-semibold text-cv-primary bg-sky-50 px-2 py-1 rounded">2026</span>
-</div>
-<p class="text-sm font-medium text-cv-dark mb-2">Projet Epitech</p>
-<ul class="list-none space-y-1 text-sm text-cv-muted">
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Création d'un environnement 3D WebGL fluide intégrant des animations de particules.</li>
-<li class="flex gap-2"><i class="fas fa-angle-right text-cv-primary mt-1"></i> Architecture 100% Front-End respectant les conventions BEM et Tailwind.</li>
-</ul>
-</div>
-</div>
-</div>
-
-<div>
-<h2 class="text-2xl font-bold uppercase text-cv-dark border-b-2 border-cv-primary inline-block pb-1 mb-6 tracking-tight">Formation</h2>
-
-<div class="mb-4 relative">
-<div class="absolute w-3 h-3 bg-cv-primary rounded-full -left-2 top-1.5 ring-4 ring-white"></div>
-<div class="border-l-2 border-gray-200 pl-6 ml-[-2px]">
-<div class="flex justify-between items-baseline mb-1">
-<h3 class="text-lg font-bold text-cv-dark">Bachelor Epitech</h3>
-<span class="text-sm font-semibold text-cv-primary bg-sky-50 px-2 py-1 rounded">2024 - Présent</span>
-</div>
-<p class="text-sm font-medium text-cv-dark mb-1">Epitech - Paris</p>
-<p class="text-sm text-cv-muted">Formation d'expertise en ingénierie informatique basée sur la pédagogie active par projets (PBL). Développement intensif, architecture logicielle et travail en équipe agile.</p>
-</div>
-</div>
-
-<div class="relative">
-<div class="absolute w-3 h-3 bg-gray-300 rounded-full -left-2 top-1.5 ring-4 ring-white"></div>
-<div class="pl-6 ml-[-2px]">
-<div class="flex justify-between items-baseline mb-1">
-<h3 class="text-lg font-bold text-cv-dark">Baccalauréat Général</h3>
-<span class="text-sm font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded">2024</span>
-</div>
-<p class="text-sm text-cv-muted">Spécialités Mathématiques et NSI (Numérique et Sciences Informatiques).</p>
-</div>
-</div>
-</div>
-
-</div>
+    <section>
+      <h2>Formation</h2>
+      <div class="item">
+        <div class="item__head"><h3>Bachelor — Epitech Paris</h3><span class="date">2024 — aujourd'hui</span></div>
+        <p>Ingénierie informatique par projets : développement intensif, architecture logicielle, travail en équipe.</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Baccalauréat général</h3><span class="date">2024</span></div>
+        <p>Spécialités Mathématiques et NSI.</p>
+      </div>
+    </section>
+  </main>
 </div>
 
 </body>

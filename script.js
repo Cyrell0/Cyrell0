@@ -1,165 +1,202 @@
-const container = document.getElementById('canvas-container');
-const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x03000a, 0.0015);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.z = 40;
+/* ---------- UI : nav, apparitions, démo de chat ---------- */
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-container.appendChild(renderer.domElement);
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-const mainGroup = new THREE.Group();
-scene.add(mainGroup);
-
-const particlesGeometry = new THREE.BufferGeometry();
-const particlesCount = 2000;
-const posArray = new Float32Array(particlesCount * 3);
-const colorsArray = new Float32Array(particlesCount * 3);
-const color1 = new THREE.Color(0xff007f);
-const color2 = new THREE.Color(0x00f3ff);
-const color3 = new THREE.Color(0x8a2be2);
-
-for(let i = 0; i < particlesCount * 3; i+=3) {
-const r = 40 + Math.random() * 20;
-const theta = 2 * Math.PI * Math.random();
-const phi = Math.acos(2 * Math.random() - 1);
-const x = r * Math.sin(phi) * Math.cos(theta);
-const y = r * Math.sin(phi) * Math.sin(theta);
-const z = r * Math.cos(phi);
-posArray[i] = x;
-posArray[i+1] = y;
-posArray[i+2] = z;
-const mixedColor = new THREE.Color();
-const rand = Math.random();
-if(rand < 0.33) mixedColor.copy(color1);
-else if(rand < 0.66) mixedColor.copy(color2);
-else mixedColor.copy(color3);
-colorsArray[i] = mixedColor.r;
-colorsArray[i+1] = mixedColor.g;
-colorsArray[i+2] = mixedColor.b;
+const chat = document.querySelector(".chat__body");
+if (chat) {
+  const msgs = [...chat.querySelectorAll(".msg")];
+  const chatObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    msgs.forEach((m, i) => setTimeout(() => m.classList.add("is-in"), reduceMotion ? 0 : 400 + i * 750));
+    chatObserver.disconnect();
+  }, { threshold: 0.4 });
+  chatObserver.observe(chat);
 }
 
-particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+/* ---------- Scène 3D : un réseau de neurones en constellation ---------- */
+// Three.js est chargé via import() dynamique : le site marche aussi en ouvrant index.html directement
+import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+  .then(initScene)
+  .catch(() => document.getElementById("scene")?.remove());
 
-const particlesMaterial = new THREE.PointsMaterial({
-size: 0.15,
-vertexColors: true,
-transparent: true,
-opacity: 0.8,
-blending: THREE.AdditiveBlending
-});
-
-const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-mainGroup.add(particlesMesh);
-
-const torusGeometry = new THREE.TorusKnotGeometry(15, 3, 100, 16);
-const torusMaterial = new THREE.MeshBasicMaterial({
-color: 0x8a2be2,
-wireframe: true,
-transparent: true,
-opacity: 0.1
-});
-const torusMesh = new THREE.Mesh(torusGeometry, torusMaterial);
-mainGroup.add(torusMesh);
-
-let mouseX = 0;
-let mouseY = 0;
-let targetX = 0;
-let targetY = 0;
-const windowHalfX = window.innerWidth / 2;
-const windowHalfY = window.innerHeight / 2;
-
-document.addEventListener('mousemove', (event) => {
-mouseX = (event.clientX - windowHalfX);
-mouseY = (event.clientY - windowHalfY);
-});
-
-const clock = new THREE.Clock();
-
-function animate() {
-requestAnimationFrame(animate);
-const elapsedTime = clock.getElapsedTime();
-
-targetX = mouseX * 0.001;
-targetY = mouseY * 0.001;
-
-mainGroup.rotation.y += 0.001;
-mainGroup.rotation.x += 0.0005;
-
-torusMesh.rotation.y = elapsedTime * 0.1;
-torusMesh.rotation.z = elapsedTime * 0.05;
-
-camera.position.x += (mouseX * 0.01 - camera.position.x) * 0.05;
-camera.position.y += (-mouseY * 0.01 - camera.position.y) * 0.05;
-camera.lookAt(scene.position);
-
-const positions = particlesGeometry.attributes.position.array;
-for(let i = 0; i < particlesCount; i++) {
-const i3 = i * 3;
-const x = positions[i3];
-const y = positions[i3+1];
-const z = positions[i3+2];
-positions[i3+1] = y + Math.sin(elapsedTime * 0.5 + x) * 0.01;
+function initScene(THREE) {
+const canvas = document.getElementById("scene");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  canvas.remove(); // pas de WebGL : le site reste lisible sans la 3D
 }
-particlesGeometry.attributes.position.needsUpdate = true;
 
-renderer.render(scene, camera);
-}
-animate();
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+  camera.position.set(0, 0, 34);
 
-window.addEventListener('resize', () => {
-camera.aspect = window.innerWidth / window.innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(window.innerWidth, window.innerHeight);
-});
+  const network = new THREE.Group();
+  scene.add(network);
 
-const phrases = ["Développeur Front-End", "Développeur Back-End", "Créateur d'Interfaces", "Solutions pour PME", "Algorithmes Prédictifs", "Interfaces sur-mesure"];
-let phraseIndex = 0;
-let letterIndex = 0;
-let currentText = "";
-let isDeleting = false;
-const typeElement = document.getElementById('typewriter');
+  const ACCENT = new THREE.Color(0x6ef2c4);
+  const ACCENT_2 = new THREE.Color(0x8aa2ff);
+  const isMobile = window.innerWidth < 760;
 
-function type() {
-const currentPhrase = phrases[phraseIndex];
-if (isDeleting) {
-currentText = currentPhrase.substring(0, letterIndex - 1);
-letterIndex--;
-} else {
-currentText = currentPhrase.substring(0, letterIndex + 1);
-letterIndex++;
-}
-typeElement.textContent = currentText;
-let typeSpeed = 100;
-if (isDeleting) {
-typeSpeed /= 2;
-}
-if (!isDeleting && currentText === currentPhrase) {
-typeSpeed = 2000;
-isDeleting = true;
-} else if (isDeleting && currentText === "") {
-isDeleting = false;
-phraseIndex = (phraseIndex + 1) % phrases.length;
-typeSpeed = 500;
-}
-setTimeout(type, typeSpeed);
-}
-setTimeout(type, 1000);
+  // 1. Les neurones : des points répartis dans une sphère, plus denses à la surface
+  const NODE_COUNT = isMobile ? 110 : 180;
+  const nodes = [];
+  for (let i = 0; i < NODE_COUNT; i++) {
+    const r = 9 + Math.pow(Math.random(), 0.5) * 5;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    nodes.push(new THREE.Vector3(
+      r * Math.sin(phi) * Math.cos(theta),
+      r * Math.sin(phi) * Math.sin(theta),
+      r * Math.cos(phi)
+    ));
+  }
 
-function revealElements() {
-const reveals = document.querySelectorAll(".reveal");
-const windowHeight = window.innerHeight;
-const elementVisible = 150;
-for (let i = 0; i < reveals.length; i++) {
-const elementTop = reveals[i].getBoundingClientRect().top;
-if (elementTop < windowHeight - elementVisible) {
-reveals[i].classList.add("active");
-}
-}
-}
-window.addEventListener("scroll", revealElements);
-revealElements();
+  const nodePositions = new Float32Array(NODE_COUNT * 3);
+  const nodeColors = new Float32Array(NODE_COUNT * 3);
+  nodes.forEach((p, i) => {
+    p.toArray(nodePositions, i * 3);
+    ACCENT.clone().lerp(ACCENT_2, Math.random()).toArray(nodeColors, i * 3);
+  });
+  const nodeGeo = new THREE.BufferGeometry();
+  nodeGeo.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3));
+  nodeGeo.setAttribute("color", new THREE.BufferAttribute(nodeColors, 3));
 
+  // Texture ronde et douce pour les points
+  const dot = document.createElement("canvas");
+  dot.width = dot.height = 64;
+  const g = dot.getContext("2d");
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.25, "rgba(255,255,255,.8)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const dotTexture = new THREE.CanvasTexture(dot);
+
+  network.add(new THREE.Points(nodeGeo, new THREE.PointsMaterial({
+    size: 0.55, map: dotTexture, vertexColors: true, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  })));
+
+  // 2. Les synapses : chaque neurone est relié à ses voisins les plus proches
+  const edges = [];
+  const linkPositions = [];
+  const MAX_LINKS = 3;
+  nodes.forEach((a, i) => {
+    nodes
+      .map((b, j) => ({ j, d: a.distanceTo(b) }))
+      .filter(({ j, d }) => j > i && d < 4.2)
+      .sort((x, y) => x.d - y.d)
+      .slice(0, MAX_LINKS)
+      .forEach(({ j }) => {
+        edges.push([i, j]);
+        linkPositions.push(...a.toArray(), ...nodes[j].toArray());
+      });
+  });
+  const linkGeo = new THREE.BufferGeometry();
+  linkGeo.setAttribute("position", new THREE.Float32BufferAttribute(linkPositions, 3));
+  network.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({
+    color: 0x8aa2ff, transparent: true, opacity: 0.14,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  })));
+
+  // 3. Les signaux : des impulsions qui voyagent le long des synapses
+  const SIGNAL_COUNT = isMobile ? 30 : 60;
+  const signals = Array.from({ length: SIGNAL_COUNT }, () => newSignal());
+  function newSignal() {
+    const [a, b] = edges[Math.floor(Math.random() * edges.length)];
+    return Math.random() < 0.5
+      ? { from: a, to: b, t: Math.random(), speed: 0.25 + Math.random() * 0.5 }
+      : { from: b, to: a, t: Math.random(), speed: 0.25 + Math.random() * 0.5 };
+  }
+  const signalPositions = new Float32Array(SIGNAL_COUNT * 3);
+  const signalGeo = new THREE.BufferGeometry();
+  signalGeo.setAttribute("position", new THREE.BufferAttribute(signalPositions, 3));
+  network.add(new THREE.Points(signalGeo, new THREE.PointsMaterial({
+    size: 0.9, map: dotTexture, color: 0xb9ffe6, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  })));
+
+  // 4. Poussière lointaine pour donner de la profondeur
+  const DUST = 500;
+  const dustPos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST * 3; i++) dustPos[i] = (Math.random() - 0.5) * 120;
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    size: 0.18, map: dotTexture, color: 0x8d93a5, transparent: true, opacity: 0.5, depthWrite: false,
+  }));
+  scene.add(dust);
+
+  // Redimensionnement : le réseau se place à droite sur grand écran, au centre sur mobile
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    network.position.x = w > 1000 ? 10 : 0;
+    network.position.y = w > 1000 ? 0 : 4;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // Parallaxe à la souris + réaction au scroll
+  const mouse = { x: 0, y: 0 };
+  window.addEventListener("pointermove", (e) => {
+    mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+
+  const clock = new THREE.Clock();
+  const tmp = new THREE.Vector3();
+  function animate() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    const scroll = window.scrollY / window.innerHeight;
+
+    network.rotation.y += dt * 0.06;
+    network.rotation.x = Math.sin(t * 0.1) * 0.15 + scroll * 0.25;
+    camera.position.x += (mouse.x * 2.5 - camera.position.x) * 0.03;
+    camera.position.y += (-mouse.y * 2 - camera.position.y) * 0.03;
+    camera.position.z = 34 + Math.min(scroll, 3) * 4;
+    camera.lookAt(0, 0, 0);
+    dust.rotation.y = t * 0.01;
+
+    signals.forEach((s, i) => {
+      s.t += dt * s.speed;
+      if (s.t >= 1) {
+        // le signal arrivé repart vers un voisin, comme une propagation
+        const next = edges.filter(([a, b]) => a === s.to || b === s.to);
+        const [a, b] = next.length ? next[Math.floor(Math.random() * next.length)] : edges[0];
+        s.from = s.to;
+        s.to = a === s.to ? b : a;
+        s.t = 0;
+      }
+      tmp.lerpVectors(nodes[s.from], nodes[s.to], s.t).toArray(signalPositions, i * 3);
+    });
+    signalGeo.attributes.position.needsUpdate = true;
+
+    renderer.render(scene, camera);
+    if (!reduceMotion) requestAnimationFrame(animate);
+  }
+  animate();
+}
+}
